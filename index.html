@@ -213,6 +213,17 @@ body[data-view=list] #editor,body[data-view=edit] #lib{display:none}
 <div class="dlg hide" id="dlg"><div><p id="dlgMsg"></p><div class="go"><button class="btn" id="dlgNo">Cancel</button><button class="btn d" id="dlgYes">Delete</button></div></div></div>
 
 <script>
+/* self-update: GitHub Pages and home-screen apps cache the page, so check for a newer version on launch */
+const APP_VERSION = '4';
+(async () => {
+  try{
+    const r = await fetch(location.pathname + '?check=' + Date.now(), {cache:'no-store'});
+    const m = (await r.text()).match(/const APP_VERSION = '(\w+)'/);
+    if (m && m[1] !== APP_VERSION) location.replace(location.pathname + '?v=' + m[1]);
+  }catch(e){}
+})();
+</script>
+<script>
 {
 const $ = id => document.getElementById(id);
 const store = {
