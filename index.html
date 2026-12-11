@@ -404,8 +404,10 @@ let wakeLock = null;
 async function keepAwake(){ try{ wakeLock = await navigator.wakeLock?.request('screen'); }catch(e){} }
 document.addEventListener('visibilitychange', () => { if (!pv.classList.contains('hide') && document.visibilityState === 'visible') keepAwake(); });
 
+const themeMeta = document.querySelector('meta[name=theme-color]');
+const setChrome = c => { themeMeta.setAttribute('content', c); document.documentElement.style.background = c; document.body.style.background = c; };
 function openPrompter(withCam){
-  saveScripts();
+  saveScripts(); setChrome('#000000');
   pv.classList.remove('hide');
   buildText(); pos = 0; cursor = 0; target = 0; voice.reset();
   pv.classList.toggle('voiceOn', voice.on);
@@ -420,6 +422,7 @@ function closePrompter(){
   setPlaying(false); clearInterval(countT); $('count').classList.add('hide');
   voice.stop(); cam.stop();
   pv.classList.add('hide'); $('sheet').classList.add('closed');
+  setChrome('');  themeMeta.setAttribute('content', '#0d1117');
   cancelAnimationFrame(raf);
   try{ wakeLock?.release(); }catch(e){}
 }
